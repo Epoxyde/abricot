@@ -14,7 +14,7 @@ export default async function AccountPage() {
         title="Mon compte"
         description="Gérez vos informations personnelles."
       />
-      <p className="mt-6 break-words">
+      <p className="mt-6 wrap-break-word">
         Connecté avec <strong>{user.email}</strong>
         {user.name ? ` (${user.name})` : ""}.
       </p>

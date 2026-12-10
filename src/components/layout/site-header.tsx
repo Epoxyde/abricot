@@ -43,7 +43,7 @@ export function SiteHeader({ initials = "MC" }: { initials?: string }) {
         </Link>
         <nav
           aria-label="Navigation principale"
-          className="order-3 col-span-2 md:order-none"
+          className="order-3 col-span-2 md:order-0"
         >
           <ul className="flex gap-2 md:gap-4">
             {navigation.map((item) => {

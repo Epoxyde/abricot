@@ -18,13 +18,13 @@ export function ProjectCard({ project }: { project: Project }) {
         <h2 className="font-heading text-lg leading-[normal] font-semibold text-heading">
           <Link
             href={`/projets/${encodeURIComponent(project.id)}`}
-            className="break-words after:absolute after:inset-0 after:rounded-[10px]"
+            className="wrap-break-word after:absolute after:inset-0 after:rounded-[10px]"
           >
             {project.name}
           </Link>
         </h2>
         <p
-          className="mt-2 line-clamp-2 min-h-[34px] text-sm leading-[normal] break-words text-project-muted"
+          className="mt-2 line-clamp-2 min-h-[34px] text-sm leading-[normal] wrap-break-word text-project-muted"
           title={project.description || undefined}
         >
           {project.description || "Aucune description."}

@@ -132,7 +132,7 @@ export function ContributorPicker({
                     }
                     className="size-4 shrink-0 accent-brand"
                   />
-                  <span className="min-w-0 break-words">
+                  <span className="min-w-0 wrap-break-word">
                     {user.name && <span className="block">{user.name}</span>}
                     <span className="text-xs text-muted">{user.email}</span>
                   </span>
@@ -149,7 +149,7 @@ export function ContributorPicker({
               key={user.id}
               className="flex max-w-full items-center gap-2 rounded bg-brand-soft pl-3 text-xs"
             >
-              <span className="min-w-0 break-words">
+              <span className="min-w-0 wrap-break-word">
                 {user.name || user.email}
               </span>
               <button
