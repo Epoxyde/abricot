@@ -14,11 +14,14 @@ export async function apiRequest(
   const baseUrl = process.env.API_URL || "http://localhost:8000";
   let response: Response;
   try {
+    const headers = new Headers(init.headers);
+    if (!headers.has("Content-Type"))
+      headers.set("Content-Type", "application/json");
     response = await fetch(`${baseUrl.replace(/\/$/, "")}${path}`, {
       ...init,
       cache: "no-store",
       signal: AbortSignal.timeout(10_000),
-      headers: { "Content-Type": "application/json", ...init.headers },
+      headers,
     });
   } catch {
     throw new ApiError(503);

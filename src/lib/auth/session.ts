@@ -46,6 +46,23 @@ export async function deleteSession() {
   (await cookies()).delete(cookieName);
 }
 
+export async function authenticatedRequest(
+  path: string,
+  init: RequestInit = {},
+) {
+  const token = (await cookies()).get(cookieName)?.value;
+  if (!token) redirect("/connexion");
+  try {
+    const headers = new Headers(init.headers);
+    headers.set("Authorization", `Bearer ${token}`);
+    return await apiRequest(path, { ...init, headers });
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401)
+      redirect("/connexion");
+    throw error;
+  }
+}
+
 // Déduplication dans le rendu courant, jamais entre utilisateurs ou requêtes.
 export const getCurrentUser = cache(async (): Promise<User | null> => {
   const token = (await cookies()).get(cookieName)?.value;

@@ -1,12 +1,14 @@
 export function PageHeading({
   title,
   description,
+  className = "mb-10",
 }: {
   title: string;
   description: string;
+  className?: string;
 }) {
   return (
-    <div className="mb-10">
+    <div className={className}>
       <h1 className="font-heading text-2xl leading-[1.375] font-semibold text-heading">
         {title}
       </h1>
