@@ -1,35 +1,35 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageHeading } from "@/components/ui/page-heading";
 import { ComingSoon } from "@/components/ui/coming-soon";
+import { requireUser } from "@/lib/auth/session";
+import { logout } from "@/app/actions/auth";
 
 export const metadata: Metadata = { title: "Mon compte" };
 
-export default function AccountPage() {
+export default async function AccountPage() {
+  const user = await requireUser();
   return (
     <>
       <PageHeading
         title="Mon compte"
         description="Gérez vos informations personnelles."
       />
+      <p className="mt-6 break-words">
+        Connecté avec <strong>{user.email}</strong>
+        {user.name ? ` (${user.name})` : ""}.
+      </p>
       <ComingSoon>
-        Vous pourrez modifier votre nom, votre adresse e-mail et votre mot de
+        Vous pourrez modifier votre nom, votre adresse email et votre mot de
         passe.
       </ComingSoon>
-      <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-        <Link
-          href="/connexion"
-          className="inline-flex min-h-11 items-center rounded-sm underline underline-offset-4"
+      <form action={logout} className="mt-6">
+        <button
+          type="submit"
+          className="min-h-11 cursor-pointer rounded-[10px] bg-heading px-6 py-3 text-white hover:bg-ink"
         >
-          Se connecter
-        </Link>
-        <Link
-          href="/inscription"
-          className="inline-flex min-h-11 items-center rounded-sm underline underline-offset-4"
-        >
-          Créer un compte
-        </Link>
-      </div>
+          Se déconnecter
+        </button>
+      </form>
     </>
   );
 }

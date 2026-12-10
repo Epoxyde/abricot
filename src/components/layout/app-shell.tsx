@@ -2,10 +2,16 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({
+  children,
+  initials,
+}: {
+  children: ReactNode;
+  initials?: string;
+}) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <SiteHeader />
+      <SiteHeader initials={initials} />
       <main
         id="contenu"
         tabIndex={-1}

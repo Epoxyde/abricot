@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/ui/page-heading";
 import { ComingSoon } from "@/components/ui/coming-soon";
+import { requireUser } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Mes projets" };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  await requireUser();
   return (
     <>
       <PageHeading

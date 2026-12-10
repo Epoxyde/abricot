@@ -21,7 +21,7 @@ const navigation = [
   },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ initials = "MC" }: { initials?: string }) {
   const pathname = usePathname();
   const isAccount = pathname === "/mon-compte";
 
@@ -98,7 +98,7 @@ export function SiteHeader() {
           aria-current={isAccount ? "page" : undefined}
           className={`flex size-12 shrink-0 items-center justify-center rounded-full text-sm tracking-[0.28px] hover:bg-brand hover:text-white focus-visible:bg-brand focus-visible:text-white md:size-16.25 ${isAccount ? "bg-brand text-white" : "bg-brand-soft text-ink"}`}
         >
-          <span aria-hidden="true">MC</span>
+          <span aria-hidden="true">{initials}</span>
         </Link>
       </div>
     </header>

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/ui/page-heading";
 import { ComingSoon } from "@/components/ui/coming-soon";
+import { requireUser } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Tableau de bord" };
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  await requireUser();
   return (
     <>
       <PageHeading
