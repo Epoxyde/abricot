@@ -6,13 +6,34 @@ L’interface vise à centraliser le suivi des projets, l’organisation des tâ
 
 ## État du développement
 
-Le socle technique est initialisé : Next.js, React, TypeScript, Tailwind CSS et les outils de qualité du code. Une page d’accueil provisoire est disponible.
+Le socle technique et la navigation sont en place : Next.js, React, TypeScript, Tailwind CSS, menu responsive et pied de page partagés. Les logos, les icônes de navigation et leurs états de survol sont issus de la maquette. Les polices Inter et Manrope sont chargées avec `next/font`.
 
-Les parcours d’authentification, le tableau de bord, la gestion des projets et des tâches ainsi que les commentaires restent à implémenter. Les maquettes servent de référence pour l’intégration ; l’interface cible doit être responsive et accessible.
+Les pages métier affichent encore des contenus provisoires. Aucune donnée utilisateur n’est chargée et les routes ne sont pas encore protégées. L’authentification, les appels à l’API, les contrôles d’accès et les formulaires seront implémentés dans la suite du développement. Le bouton « MC » ouvre le compte ; il ne représente pas un utilisateur connecté.
+
+## Navigation
+
+| Route              | Contenu actuel                                           |
+| ------------------ | -------------------------------------------------------- |
+| `/`                | Redirection vers le tableau de bord                      |
+| `/tableau-de-bord` | Accueil provisoire du tableau de bord                    |
+| `/projets`         | Accueil provisoire des projets                           |
+| `/projets/[id]`    | Emplacement du futur détail d’un projet                  |
+| `/mon-compte`      | Accueil provisoire du compte et liens d’authentification |
+| `/connexion`       | Page réservée au futur formulaire de connexion           |
+| `/inscription`     | Page réservée au futur formulaire d’inscription          |
+| Route inconnue     | Page 404 avec retour au tableau de bord                  |
+
+Le groupe `(application)` partage le menu et le pied de page. Le groupe `(auth)` dispose d’un en-tête simplifié. Ces noms de dossiers n’apparaissent pas dans les URL. La route `/projets/[id]` est un emplacement provisoire : elle ne vérifie pas encore l’existence d’un projet ni les droits d’accès.
+
+Le menu indique la page active, y compris pour le détail d’un projet. Un lien d’évitement et des indicateurs de focus facilitent la navigation au clavier. Sur mobile, la navigation passe sur une seconde ligne.
+
+## Périmètre fonctionnel
+
+L’application cible couvre les comptes, les projets, les tâches, les affectations, les commentaires et les vues du tableau de bord. Les écrans de génération automatique de tâches seront intégrés visuellement uniquement : aucun appel à un service d’IA ni génération effective n’est prévu.
 
 ## Démarrer
 
-Prérequis : Node.js 20.9 minimum (Node.js 22 utilisé pour cette initialisation), npm.
+Prérequis : Node.js 20.9 minimum (Node.js 22 utilisé pour cette initialisation), npm. Une connexion réseau est nécessaire au premier chargement des polices Google pendant la compilation ; elles sont ensuite servies par Next.js, sans requête vers Google depuis le navigateur.
 
 Depuis ce dossier :
 
@@ -39,10 +60,15 @@ npm start
 ## Organisation
 
 - `src/app/layout.tsx` : structure commune, langue et métadonnées.
-- `src/app/page.tsx` : page d’accueil provisoire.
+- `src/app/page.tsx` : redirection vers le tableau de bord.
+- `src/app/(application)/` : pages partageant la navigation principale.
+- `src/app/(auth)/` : pages de connexion et d’inscription.
+- `src/app/not-found.tsx` : page 404.
+- `src/components/layout/` : menu, pied de page et structure commune.
+- `src/components/ui/` : titres de page et contenus provisoires réutilisables.
 - `src/app/globals.css` : styles globaux.
 - `next.config.ts` : configuration Next.js et intégration Tailwind avec Turbopack.
-- `public/` : fichiers statiques.
+- `public/images/` : logos et icônes SVG exportés de la maquette.
 
 ## Choix techniques
 
@@ -52,7 +78,7 @@ npm start
 - ESLint et sa configuration Next.js : contrôle du code et des règles React.
 - Prettier : mise en forme uniforme ; eslint-config-prettier évite les conflits de règles.
 
-Les styles actuels sont provisoires. Les couleurs, polices et composants de la maquette seront intégrés dans les prochaines étapes.
+Les couleurs communes sont centralisées dans `globals.css`. Les pages métier seront intégrées à partir de la [maquette Abricot](https://www.figma.com/design/yQlhgyqZPikwG6Q7EHkLy6/Abricot--Copy-). Seul le menu nécessite actuellement un composant client, pour connaître la route active ; les pages et layouts restent des composants serveur.
 
 ## VS Code
 
